@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlinkZap — Classic 3D Face &amp; Laser Party Arcade</title>
+  <meta name="description"
+    content="BlinkZap is a 100% offline, on-device face-tracking arcade game for Android featuring 7 solo &amp; 2-player camera games, supernatural 5-tier weapons, boss battles, and a 3-tab Trophy &amp; Shop Hub." />
+  <style>
+    :root {
+      --wood-dark: #140a08;
+      --wood-mid: #24130e;
+      --brass-light: #e5c370;
+      --brass-mid: #b88e3a;
+      --brass-dark: #5c4214;
+      --crimson: #b71c1c;
+      --cream: #f8eed8;
+      --muted: #cbb994;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #2d1812 0%, var(--wood-dark) 75%);
+      color: var(--cream);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .cabinet-card {
+      background: linear-gradient(180deg, #2a1611 0%, #190d0a 100%);
+      border: 2px solid var(--brass-mid);
+      border-radius: 18px;
+      box-shadow: 0 10px 0 var(--brass-dark), 0 18px 36px rgba(0, 0, 0, 0.65);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .marquee {
+      text-align: center;
+      background: radial-gradient(circle, #462817 0%, #1e100b 100%);
+      border: 3px solid var(--brass-light);
+      padding: 34px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--brass-mid);
+      color: #140a08;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 3.3rem);
+      letter-spacing: 3px;
+      color: var(--brass-light);
+      text-shadow: 0 3px 0 #4a310a;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--brass-light);
+      transition: transform 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #d32f2f 0%, #8e1515 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #4a0a0a;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, var(--brass-light) 0%, var(--brass-mid) 100%);
+      color: #180d09;
+      box-shadow: 0 4px 0 var(--brass-dark);
+    }
+
+    h2 {
+      color: var(--brass-light);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(229, 195, 112, 0.25);
+      padding-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .game-item {
+      background: rgba(20, 10, 8, 0.72);
+      border: 1px solid rgba(229, 195, 112, 0.38);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .game-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #140a08;
+      background: var(--brass-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .game-item strong {
+      color: var(--brass-light);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15.5px;
+    }
+
+    .game-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pill-card {
+      background: rgba(20, 10, 8, 0.6);
+      border: 1px solid rgba(229, 195, 112, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--cream);
+    }
+
+    .pill-card strong {
+      color: var(--brass-light);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    footer a {
+      color: var(--brass-light);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="cabinet-card marquee">
+      <div class="badge">100% ON-DEVICE FACE AR • ZERO CAMERA DATA COLLECTED</div>
+      <h1>BLINKZAP</h1>
+      <div class="subtitle">CLASSIC 3D FACE &amp; LASER PARTY ARCADE</div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#games">7 CAMERA GAMES + TOURNAMENT</a>
+        <a class="btn btn-secondary" href="privacy.html">PRIVACY POLICY</a>
+        <a class="btn btn-secondary" href="#support">SUPPORT</a>
+      </div>
+    </div>
+
+    <div class="cabinet-card" id="games">
+      <h2>7 Hands-Free Camera Arcade Games + Party Playlist</h2>
+      <p style="color: var(--muted); margin-bottom: 10px;">
+        Step into a tactile Classic 3D mahogany-and-brass arcade cabinet powered by real-time on-device facial tracking.
+        Play solo or pass-and-play side-by-side with friends—no controllers required.
+      </p>
+      <div class="grid">
+        <div class="game-item">
+          <div class="game-tag">2 PLAYER</div>
+          <strong>2P Blink Duel</strong>
+          <span>Wait for the green marquee and blink faster than your rival—with millisecond reaction timing and
+            false-start detection.</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">1P SOLO • BOSS</div>
+          <strong>1P Eye-Laser Zap</strong>
+          <span>Open your mouth to fire 5-tier supernatural astral eye-lasers (T1–T5) with sticky magnetic UFO lock-on
+            and Mothership Boss waves.</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">1P SOLO • BOSS</div>
+          <strong>1P Asteroid Run</strong>
+          <span>Tilt your head to steer your starfighter, blast 3-HP Dreadnought boulders with 5-tier overdrive cannons,
+            and defeat the Titan Core Boss.</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">1P SOLO</div>
+          <strong>1P Wink Shooter</strong>
+          <span>Wink left or right with magnetic lane-lock tethers to fire 5-tier beams, or double-blink to shatter
+            golden barrier plates.</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">1P SOLO</div>
+          <strong>1P Flappy Duck</strong>
+          <span>Smoothly glide your duck up and down by moving your face through moving pipes, golden bonus gates, and
+            shield/magnet power-ups.</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">1P SOLO • BOSS</div>
+          <strong>1P Duck Hunter</strong>
+          <span>Aim with smooth magnetic lock-on and blink to fire 3 supernatural relic guns (Coach, Sniper, Gatling)
+            across 6 lifelike bird targets + Boss Duck.</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">1P / 2P</div>
+          <strong>Smile Challenge</strong>
+          <span>Keep a strict poker face while funny prompts appear—first player to smile or laugh loses the
+            round!</span>
+        </div>
+        <div class="game-item">
+          <div class="game-tag">2P TOURNAMENT</div>
+          <strong>Party Playlist &amp; Calibration</strong>
+          <span>Build custom Best-of-N 2-player tournaments, calibrate resting eye/mouth baselines, and share Victory
+            Selfie result cards.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cabinet-card">
+      <h2>Arcade Progression &amp; Features</h2>
+      <div class="highlights">
+        <div class="pill-card"><strong>5-Tier Supernatural Arsenals</strong>Upgrade weapons from Tier 1 to Tier 5 via
+          score milestones or mid-game badges.</div>
+        <div class="pill-card"><strong>3-Tab Trophy &amp; Shop Hub</strong>Unlock 10 arcade achievements, track rivalry
+          stats, and spend Arcade Coins on 5 cabinet skins.</div>
+        <div class="pill-card"><strong>English &amp; العربية</strong>Full 390-key localization with live in-app language
+          switching and crystal-clear face framing.</div>
+        <div class="pill-card"><strong>100% Private Camera AR</strong>All facial tracking runs locally in RAM via Google
+          ML Kit—zero photos or videos are uploaded.</div>
+      </div>
+    </div>
+
+    <div class="cabinet-card" id="support">
+      <h2>Support &amp; Contact</h2>
+      <p style="color: var(--muted); margin-bottom: 12px;">
+        Need help, found a bug, or want to suggest a new camera mini-game? Reach out directly to our developer team:
+      </p>
+      <p><strong>Email:</strong> <a href="mailto:ukzz4u@gmail.com"
+          style="color: var(--brass-light);">ukzz4u@gmail.com</a></p>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 6px;">Package ID: com.ukzz.blinkzap • Languages:
+        English &amp; العربية</p>
+    </div>
+
+    <footer>
+      <a href="index.html">Home</a> •
+      <a href="privacy.html">Privacy Policy</a> •
+      <a href="ukzz4u@gmail.com">Support</a>
+      <p style="margin-top: 8px;">© 2026 UKZZ Apps. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+
+</html>
